@@ -1,5 +1,5 @@
 import { formatDateTime, formatDateWithYear } from "@/lib/date-format";
-import { DAY, FORMS, HOUR, NOW, PAST, type OverviewForm, type OverviewJob } from "./data";
+import { DAY, HOUR, NOW, PAST, type OverviewForm, type OverviewJob } from "./data";
 
 export type GroupKey =
   "overdue-before" | "overdue-after" | "blocked" | "completed" | "soon-before" | "soon-after";
@@ -20,7 +20,7 @@ export const TABS = [
     statusHead: "Job status",
     formHead: "Missing form",
     unit: "jobs",
-    empty: "No jobs here right now.",
+    empty: "No jobs are affected by missing forms.",
     groups: ["blocked", "completed"],
   },
   {
@@ -94,7 +94,7 @@ function badge(group: GroupKey, f: OverviewForm): NowRow["badge"] {
 }
 
 /** The six lists of Right now. In the two job lists, a job has one row with all its missing forms. */
-export function rightNow(): Record<GroupKey, NowRow[]> {
+export function rightNow(forms: OverviewForm[]): Record<GroupKey, NowRow[]> {
   const rows: Record<GroupKey, NowRow[]> = {
     "overdue-before": [],
     "overdue-after": [],
@@ -111,9 +111,9 @@ export function rightNow(): Record<GroupKey, NowRow[]> {
     else add(group, f);
   };
   const endOfWeek = Math.floor(NOW / DAY) * DAY + 8 * DAY;
-  const open = FORMS.filter((f) => isLive(f) && !f.submitted && f.due && f.due < endOfWeek).sort(
-    (a, b) => (a.due ?? 0) - (b.due ?? 0),
-  );
+  const open = forms
+    .filter((f) => isLive(f) && !f.submitted && f.due && f.due < endOfWeek)
+    .sort((a, b) => (a.due ?? 0) - (b.due ?? 0));
   for (const f of open) {
     const due = f.due ?? 0;
     const side = due <= f.job.start ? "before" : "after";
@@ -148,25 +148,25 @@ export const MONTHS = MONTH_NAMES.slice(0, THIS_MONTH + 1).map((m, i) => ({
   value: String(i),
   label: `${m} ${YEAR}`,
 }));
-export const CURRENT_MONTH = String(THIS_MONTH);
+export const CURRENT_MONTH = THIS_MONTH;
 export const YEARS = [String(YEAR), ...Object.keys(PAST).sort((a, b) => Number(b) - Number(a))];
 
 /** Forms whose due date passed in the month. Forms of canceled and postponed jobs never count. */
-export function dueIn(month: number) {
+function dueIn(month: number, forms: OverviewForm[]) {
   const from = Date.UTC(YEAR, month, 1);
   const to = Date.UTC(YEAR, month + 1, 1);
-  return FORMS.filter(
+  return forms.filter(
     (f) => f.due && f.due >= from && f.due < to && f.due < NOW && (f.submitted || isLive(f)),
   );
 }
 
 const isOnTime = (f: OverviewForm) => !!f.submitted && !!f.due && f.submitted <= f.due;
 
-export function onTime(month: number) {
-  const forms = dueIn(month);
-  const ok = forms.filter(isOnTime).length;
-  const missing = forms.filter((f) => !f.submitted).length;
-  return { total: forms.length, ok, late: forms.length - ok - missing, missing };
+export function onTime(month: number, forms: OverviewForm[]) {
+  const due = dueIn(month, forms);
+  const ok = due.filter(isOnTime).length;
+  const missing = due.filter((f) => !f.submitted).length;
+  return { total: due.length, ok, late: due.length - ok - missing, missing };
 }
 
 export interface LateGroup {
@@ -176,9 +176,13 @@ export interface LateGroup {
 }
 
 /** Late forms per category or sector, highest rate first. */
-export function lateBy(key: "category" | "sector", month: number): LateGroup[] {
+export function lateBy(
+  key: "category" | "sector",
+  month: number,
+  forms: OverviewForm[],
+): LateGroup[] {
   const groups = new Map<string, LateGroup>();
-  for (const f of dueIn(month)) {
+  for (const f of dueIn(month, forms)) {
     const name = f.job[key];
     const g = groups.get(name) ?? { name, late: 0, total: 0 };
     g.total += 1;
@@ -193,15 +197,25 @@ export function lateBy(key: "category" | "sector", month: number): LateGroup[] {
 
 export interface MonthRate {
   month: string;
-  rate: number;
-  /** The month isn't finished. */
-  forecast: boolean;
+  total: number;
+  ok: number;
+  /** Null when no due date has passed in the month. */
+  rate: number | null;
+  unfinished: boolean;
 }
 
-export function ratesOf(year: string): MonthRate[] {
-  const past = PAST[year];
-  return MONTH_NAMES.slice(0, past ? 12 : THIS_MONTH + 1).flatMap((month, i) => {
-    const [total, ok] = past?.[i] ?? [onTime(i).total, onTime(i).ok];
-    return total ? [{ month, rate: percent(ok, total), forecast: !past && i === THIS_MONTH }] : [];
+/** January to December. */
+export function ratesOf(year: string, forms: OverviewForm[]): MonthRate[] {
+  const past = forms.length ? PAST[year] : undefined;
+  return MONTH_NAMES.map((month, i) => {
+    const thisYear = year === String(YEAR) ? onTime(i, forms) : { total: 0, ok: 0 };
+    const [total, ok] = past?.[i] ?? [thisYear.total, thisYear.ok];
+    return {
+      month,
+      total,
+      ok,
+      rate: total ? percent(ok, total) : null,
+      unfinished: year === String(YEAR) && i === THIS_MONTH,
+    };
   });
 }

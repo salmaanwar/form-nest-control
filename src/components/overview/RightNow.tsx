@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { SegmentedControl } from "@/components/ds/SegmentedControl";
 import { TablePagination, usePagination } from "@/components/TablePagination";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { NOW } from "@/lib/overview/data";
+import { NOW, type OverviewForm } from "@/lib/overview/data";
 import {
   dateTime,
   GROUPS,
@@ -24,10 +24,23 @@ import {
 import { cn } from "@/lib/utils";
 
 /** Everything late or due soon today: 3 tabs, each with 2 lists. */
-export function RightNow() {
-  const rows = useMemo(rightNow, []);
+export function RightNow({
+  forms,
+  noForms,
+}: {
+  forms: OverviewForm[];
+  /** No form is assigned to any PM job yet. */
+  noForms: boolean;
+}) {
+  const rows = useMemo(() => rightNow(forms), [forms]);
   const [group, setGroup] = useState<GroupKey>("overdue-before");
   const tab = TABS.find((t) => (t.groups as readonly GroupKey[]).includes(group)) ?? TABS[0];
+
+  // The story text speaks for the whole tab, so it fits only when both of its lists are empty
+  const empty =
+    tab.key === "jobs" && tab.groups.some((g) => rows[g].length)
+      ? "No jobs here right now."
+      : tab.empty;
 
   return (
     <Tabs
@@ -57,15 +70,31 @@ export function RightNow() {
           }))}
         />
         <p className="mb-4 mt-2 text-sm text-subtitle">{GROUPS[group].description}</p>
-        <NowTable key={group} rows={rows[group]} tab={tab} />
+        {noForms ? (
+          <Empty title="No forms to follow yet.">
+            Forms appear here once they are assigned to PM jobs.
+          </Empty>
+        ) : rows[group].length ? (
+          <NowTable key={group} rows={rows[group]} tab={tab} />
+        ) : (
+          <Empty title={empty} />
+        )}
       </TabsContent>
     </Tabs>
   );
 }
 
+function Empty({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="rounded-xl bg-background px-4 py-12 text-center text-sm">
+      <p className="font-medium">{title}</p>
+      {children && <p className="mt-1 text-subtitle">{children}</p>}
+    </div>
+  );
+}
+
 function NowTable({ rows, tab }: { rows: NowRow[]; tab: (typeof TABS)[number] }) {
   const paging = usePagination(rows, 5);
-  if (!rows.length) return <p className="py-10 text-center text-sm text-subtitle">{tab.empty}</p>;
   return (
     <>
       <Table className="min-w-[860px] table-fixed [--table-row-bg:var(--background)]">
@@ -111,7 +140,9 @@ function NowTable({ rows, tab }: { rows: NowRow[]; tab: (typeof TABS)[number] })
           ))}
         </TableBody>
       </Table>
-      <TablePagination {...paging} itemLabel={tab.unit} className="mt-4" />
+      {paging.pageCount > 1 && (
+        <TablePagination {...paging} itemLabel={tab.unit} className="mt-4" />
+      )}
     </>
   );
 }
