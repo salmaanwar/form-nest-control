@@ -71,40 +71,63 @@ export function RightNow({
         />
         <p className="mb-4 mt-2 text-sm text-subtitle">{GROUPS[group].description}</p>
         {noForms ? (
-          <Empty title="No forms to follow yet.">
+          <EmptyTable tab={tab} title="No forms to follow yet.">
             Forms appear here once they are assigned to PM jobs.
-          </Empty>
+          </EmptyTable>
         ) : rows[group].length ? (
           <NowTable key={group} rows={rows[group]} tab={tab} />
         ) : (
-          <Empty title={empty} />
+          <EmptyTable tab={tab} title={empty} />
         )}
       </TabsContent>
     </Tabs>
   );
 }
 
-function Empty({ title, children }: { title: string; children?: ReactNode }) {
+type Tab = (typeof TABS)[number];
+
+function NowHeader({ tab }: { tab: Tab }) {
   return (
-    <div className="rounded-xl bg-background px-4 py-12 text-center text-sm">
-      <p className="font-medium">{title}</p>
-      {children && <p className="mt-1 text-subtitle">{children}</p>}
+    <TableHeader>
+      <TableRow>
+        {[tab.statusHead, "PM job", tab.formHead, "Due", "Timing"].map((h) => (
+          <TableHead key={h}>{h}</TableHead>
+        ))}
+      </TableRow>
+    </TableHeader>
+  );
+}
+
+const TABLE_STYLE = "min-w-[860px] table-fixed [--table-row-bg:var(--background)]";
+
+/** The same table with its header, and a message in place of the rows. */
+function EmptyTable({ tab, title, children }: { tab: Tab; title: string; children?: ReactNode }) {
+  return (
+    <div className="@container">
+      <Table className={TABLE_STYLE}>
+        <NowHeader tab={tab} />
+        <TableBody>
+          <TableRow className="pointer-events-none">
+            <TableCell colSpan={5} className="p-0 first:pl-0 last:pr-0">
+              {/* As wide as the visible part, so the message stays centered when the table scrolls. */}
+              <div className="sticky left-0 w-[100cqw] px-4 py-12 text-center text-sm">
+                <p className="font-medium">{title}</p>
+                {children && <p className="mt-1 text-subtitle">{children}</p>}
+              </div>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
     </div>
   );
 }
 
-function NowTable({ rows, tab }: { rows: NowRow[]; tab: (typeof TABS)[number] }) {
+function NowTable({ rows, tab }: { rows: NowRow[]; tab: Tab }) {
   const paging = usePagination(rows, 5);
   return (
     <>
-      <Table className="min-w-[860px] table-fixed [--table-row-bg:var(--background)]">
-        <TableHeader>
-          <TableRow>
-            {[tab.statusHead, "PM job", tab.formHead, "Due", "Timing"].map((h) => (
-              <TableHead key={h}>{h}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
+      <Table className={TABLE_STYLE}>
+        <NowHeader tab={tab} />
         <TableBody>
           {paging.pageItems.map(({ job, forms, badge: [variant, label] }) => (
             <TableRow key={job.pm + forms[0]?.template.name}>
