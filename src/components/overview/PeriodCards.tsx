@@ -249,11 +249,8 @@ function RateChart({ rates, year }: { rates: MonthRate[]; year: string }) {
               </span>
             </div>
           ))}
-          {empty && (
-            <p className="absolute inset-0 grid place-items-center text-sm text-subtitle">
-              <span className="bg-card px-3 py-1">No forms were due in this year.</span>
-            </p>
-          )}
+          {/* The empty grid speaks for itself; screen readers still get the text. */}
+          {empty && <p className="sr-only">No forms were due in this year.</p>}
         </div>
       </div>
       {/* Always takes its line, so the card doesn't jump on hover. */}
