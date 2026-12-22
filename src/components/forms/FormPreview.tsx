@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const box =
   "flex min-h-10 w-full items-center justify-between rounded-md border border-input px-3 text-sm text-muted-foreground";
 
-function rangeHint(f: FormField) {
+export function rangeHint(f: FormField) {
   const unit = f.unit ? ` ${f.unit}` : "";
   if (f.min && f.max) return `Allowed range: ${f.min} to ${f.max}${unit}`;
   if (f.min) return `At least ${f.min}${unit}`;
@@ -163,22 +163,14 @@ function Question({
   );
 }
 
-/**
- * The form as the technician sees it. The only place that decides how a section looks,
- * in the live preview and on View form alike.
- */
-export function FormPreview({
+/** The questions in order. The only place that decides how a section looks, on every page. */
+export function FormItems({
   items,
-  showFollowUps = false,
-  interactive = false,
+  question,
 }: {
   items: FormItem[];
-  showFollowUps?: boolean;
-  interactive?: boolean;
+  question: (field: FormField) => ReactNode;
 }) {
-  const question = (f: FormField) => (
-    <Question key={f.id} field={f} showFollowUps={showFollowUps} interactive={interactive} />
-  );
   return (
     <div className="space-y-2">
       {items.map((item) =>
@@ -192,5 +184,25 @@ export function FormPreview({
         ),
       )}
     </div>
+  );
+}
+
+/** The form as the technician sees it, in the live preview and on View form. */
+export function FormPreview({
+  items,
+  showFollowUps = false,
+  interactive = false,
+}: {
+  items: FormItem[];
+  showFollowUps?: boolean;
+  interactive?: boolean;
+}) {
+  return (
+    <FormItems
+      items={items}
+      question={(f) => (
+        <Question key={f.id} field={f} showFollowUps={showFollowUps} interactive={interactive} />
+      )}
+    />
   );
 }

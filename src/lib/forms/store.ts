@@ -103,3 +103,21 @@ export function deleteLatestVersion(id: string) {
 }
 
 export const deleteForm = (id: string) => setForms(forms.filter((f) => f.id !== id));
+
+/** Keeps the number of submitted forms of a version right when one is added or deleted. */
+export function countSubmission(id: string, versionNumber: number, by: 1 | -1) {
+  setForms(
+    forms.map((f) =>
+      f.id === id
+        ? {
+            ...f,
+            versions: f.versions.map((v) =>
+              v.number === versionNumber
+                ? { ...v, submissions: Math.max(0, v.submissions + by) }
+                : v,
+            ),
+          }
+        : f,
+    ),
+  );
+}

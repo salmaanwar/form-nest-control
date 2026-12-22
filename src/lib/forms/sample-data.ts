@@ -97,14 +97,14 @@ export const SAMPLE_FORMS: FormTemplate[] = [
     systemType: "DVOR",
     maintenanceType: "Preventive maintenance",
     systemModel: "Thales DVOR 432",
-    assignedJobs: 4,
+    assignedJobs: 2,
     settings: { ...BLOCKS },
     versions: [
       {
         number: 1,
-        start: "2026-11-01",
+        start: "2026-08-20",
         end: "",
-        submissions: 0,
+        submissions: 1,
         items: checklist("dvor", "transmitter"),
       },
     ],
@@ -115,21 +115,17 @@ export const SAMPLE_FORMS: FormTemplate[] = [
     systemType: "DME",
     maintenanceType: "Preventive maintenance",
     systemModel: "Thales DME 435",
-    assignedJobs: 6,
+    assignedJobs: 5,
     settings: {
+      ...BLOCKS,
       completion: "after",
-      afterDays: 3,
-      opens: "duration",
-      openDays: 5,
-      overdue: true,
-      overdueDays: 2,
     },
     versions: [
       {
         number: 1,
         start: "2026-08-20",
         end: "",
-        submissions: 1,
+        submissions: 3,
         items: checklist("dme", "transmitter"),
       },
     ],
@@ -140,8 +136,8 @@ export const SAMPLE_FORMS: FormTemplate[] = [
     systemType: "DME",
     maintenanceType: "Preventive maintenance",
     systemModel: "Thales DME 435",
-    assignedJobs: 6,
-    settings: { ...BLOCKS, completion: "optional", opens: "before" },
+    assignedJobs: 3,
+    settings: { ...BLOCKS, completion: "after" },
     versions: [
       {
         number: 1,

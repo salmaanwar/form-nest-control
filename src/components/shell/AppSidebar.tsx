@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDownSmall, NavForms } from "@/lib/icons";
+import { ArrowDownSmall, NavForms, NavJobs } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import sansLogo from "@/assets/sans-logo.png";
 import syntroLogo from "@/assets/syntro-logo.png";
 
-/** Only the forms pages: the other MEM items are not part of this project. */
+/** Only what the forms need: the other MEM items are not part of this project. */
 const FORMS_ITEMS = [
   { label: "Form Templates", to: "/form-templates" },
   { label: "Submitted Forms", to: "/submitted-forms" },
@@ -16,6 +16,8 @@ const FORMS_ITEMS = [
 export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const [open, setOpen] = useState(true);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  const onJobs = pathname.startsWith("/all-jobs");
 
   return (
     <div className="ds02-sidebar relative flex h-full w-[270px] flex-col overflow-hidden border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
@@ -31,6 +33,17 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
         <span className="syntro-tagline">Enabling innovation in aviation</span>
       </p>
       <nav aria-label="Main" className="flex-1 overflow-y-auto px-4 pt-4">
+        <Link
+          to="/all-jobs"
+          {...(onNavigate ? { onClick: onNavigate } : {})}
+          aria-current={onJobs ? "page" : undefined}
+          className={cn(
+            "mb-1 flex h-[42px] w-full items-center gap-2.5 rounded-[10px] px-2 text-[13px] font-medium",
+            onJobs && "bg-sidebar-active text-sidebar-active-fg",
+          )}
+        >
+          <NavJobs size={20} /> All Jobs
+        </Link>
         <button
           type="button"
           aria-expanded={open}
@@ -72,7 +85,7 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <div className="relative flex h-[104px] shrink-0 items-center justify-center">
         <span className="syntro-corner syntro-corner--bottom" aria-hidden />
-        <img src={sansLogo} alt="SANS" className="sans-logo relative h-14 w-auto" />
+        <img src={sansLogo} alt="SANS" className="sans-logo relative h-auto w-[120px]" />
       </div>
     </div>
   );

@@ -11,13 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FormsOverviewRouteImport } from './routes/forms-overview'
-import { Route as SubmittedFormsRouteImport } from './routes/submitted-forms'
+import { Route as AllJobsIndexRouteImport } from './routes/all-jobs.index'
 import { Route as FormTemplatesIndexRouteImport } from './routes/form-templates.index'
 import { Route as FormTemplatesNewRouteImport } from './routes/form-templates.new'
+import { Route as SubmittedFormsIndexRouteImport } from './routes/submitted-forms.index'
+import { Route as AllJobsPmIndexRouteImport } from './routes/all-jobs.$pm.index'
 import { Route as FormTemplatesFormIdIndexRouteImport } from './routes/form-templates.$formId.index'
 import { Route as FormTemplatesFormIdEditRouteImport } from './routes/form-templates.$formId.edit'
 import { Route as FormTemplatesFormIdNewVersionRouteImport } from './routes/form-templates.$formId.new-version'
 import { Route as FormTemplatesFormIdPdfRouteImport } from './routes/form-templates.$formId.pdf'
+import { Route as AllJobsPmFillFormIdRouteImport } from './routes/all-jobs.$pm.fill.$formId'
+import { Route as SubmittedFormsPmFormIdIndexRouteImport } from './routes/submitted-forms.$pm.$formId.index'
+import { Route as SubmittedFormsPmFormIdPdfRouteImport } from './routes/submitted-forms.$pm.$formId.pdf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,9 +34,9 @@ const FormsOverviewRoute = FormsOverviewRouteImport.update({
   path: '/forms-overview',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SubmittedFormsRoute = SubmittedFormsRouteImport.update({
-  id: '/submitted-forms',
-  path: '/submitted-forms',
+const AllJobsIndexRoute = AllJobsIndexRouteImport.update({
+  id: '/all-jobs/',
+  path: '/all-jobs/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FormTemplatesIndexRoute = FormTemplatesIndexRouteImport.update({
@@ -42,6 +47,16 @@ const FormTemplatesIndexRoute = FormTemplatesIndexRouteImport.update({
 const FormTemplatesNewRoute = FormTemplatesNewRouteImport.update({
   id: '/form-templates/new',
   path: '/form-templates/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmittedFormsIndexRoute = SubmittedFormsIndexRouteImport.update({
+  id: '/submitted-forms/',
+  path: '/submitted-forms/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AllJobsPmIndexRoute = AllJobsPmIndexRouteImport.update({
+  id: '/all-jobs/$pm/',
+  path: '/all-jobs/$pm/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FormTemplatesFormIdIndexRoute =
@@ -66,87 +81,139 @@ const FormTemplatesFormIdPdfRoute = FormTemplatesFormIdPdfRouteImport.update({
   path: '/form-templates/$formId/pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AllJobsPmFillFormIdRoute = AllJobsPmFillFormIdRouteImport.update({
+  id: '/all-jobs/$pm/fill/$formId',
+  path: '/all-jobs/$pm/fill/$formId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmittedFormsPmFormIdIndexRoute =
+  SubmittedFormsPmFormIdIndexRouteImport.update({
+    id: '/submitted-forms/$pm/$formId/',
+    path: '/submitted-forms/$pm/$formId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SubmittedFormsPmFormIdPdfRoute =
+  SubmittedFormsPmFormIdPdfRouteImport.update({
+    id: '/submitted-forms/$pm/$formId/pdf',
+    path: '/submitted-forms/$pm/$formId/pdf',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forms-overview': typeof FormsOverviewRoute
-  '/submitted-forms': typeof SubmittedFormsRoute
   '/form-templates/new': typeof FormTemplatesNewRoute
+  '/all-jobs/': typeof AllJobsIndexRoute
   '/form-templates/': typeof FormTemplatesIndexRoute
+  '/submitted-forms/': typeof SubmittedFormsIndexRoute
   '/form-templates/$formId/edit': typeof FormTemplatesFormIdEditRoute
   '/form-templates/$formId/new-version': typeof FormTemplatesFormIdNewVersionRoute
   '/form-templates/$formId/pdf': typeof FormTemplatesFormIdPdfRoute
+  '/all-jobs/$pm/': typeof AllJobsPmIndexRoute
   '/form-templates/$formId/': typeof FormTemplatesFormIdIndexRoute
+  '/all-jobs/$pm/fill/$formId': typeof AllJobsPmFillFormIdRoute
+  '/submitted-forms/$pm/$formId/pdf': typeof SubmittedFormsPmFormIdPdfRoute
+  '/submitted-forms/$pm/$formId/': typeof SubmittedFormsPmFormIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forms-overview': typeof FormsOverviewRoute
-  '/submitted-forms': typeof SubmittedFormsRoute
   '/form-templates/new': typeof FormTemplatesNewRoute
+  '/all-jobs': typeof AllJobsIndexRoute
   '/form-templates': typeof FormTemplatesIndexRoute
+  '/submitted-forms': typeof SubmittedFormsIndexRoute
   '/form-templates/$formId/edit': typeof FormTemplatesFormIdEditRoute
   '/form-templates/$formId/new-version': typeof FormTemplatesFormIdNewVersionRoute
   '/form-templates/$formId/pdf': typeof FormTemplatesFormIdPdfRoute
+  '/all-jobs/$pm': typeof AllJobsPmIndexRoute
   '/form-templates/$formId': typeof FormTemplatesFormIdIndexRoute
+  '/all-jobs/$pm/fill/$formId': typeof AllJobsPmFillFormIdRoute
+  '/submitted-forms/$pm/$formId/pdf': typeof SubmittedFormsPmFormIdPdfRoute
+  '/submitted-forms/$pm/$formId': typeof SubmittedFormsPmFormIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/forms-overview': typeof FormsOverviewRoute
-  '/submitted-forms': typeof SubmittedFormsRoute
   '/form-templates/new': typeof FormTemplatesNewRoute
+  '/all-jobs/': typeof AllJobsIndexRoute
   '/form-templates/': typeof FormTemplatesIndexRoute
+  '/submitted-forms/': typeof SubmittedFormsIndexRoute
   '/form-templates/$formId/edit': typeof FormTemplatesFormIdEditRoute
   '/form-templates/$formId/new-version': typeof FormTemplatesFormIdNewVersionRoute
   '/form-templates/$formId/pdf': typeof FormTemplatesFormIdPdfRoute
+  '/all-jobs/$pm/': typeof AllJobsPmIndexRoute
   '/form-templates/$formId/': typeof FormTemplatesFormIdIndexRoute
+  '/all-jobs/$pm/fill/$formId': typeof AllJobsPmFillFormIdRoute
+  '/submitted-forms/$pm/$formId/pdf': typeof SubmittedFormsPmFormIdPdfRoute
+  '/submitted-forms/$pm/$formId/': typeof SubmittedFormsPmFormIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/forms-overview'
-    | '/submitted-forms'
     | '/form-templates/new'
+    | '/all-jobs/'
     | '/form-templates/'
+    | '/submitted-forms/'
     | '/form-templates/$formId/edit'
     | '/form-templates/$formId/new-version'
     | '/form-templates/$formId/pdf'
+    | '/all-jobs/$pm/'
     | '/form-templates/$formId/'
+    | '/all-jobs/$pm/fill/$formId'
+    | '/submitted-forms/$pm/$formId/pdf'
+    | '/submitted-forms/$pm/$formId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/forms-overview'
-    | '/submitted-forms'
     | '/form-templates/new'
+    | '/all-jobs'
     | '/form-templates'
+    | '/submitted-forms'
     | '/form-templates/$formId/edit'
     | '/form-templates/$formId/new-version'
     | '/form-templates/$formId/pdf'
+    | '/all-jobs/$pm'
     | '/form-templates/$formId'
+    | '/all-jobs/$pm/fill/$formId'
+    | '/submitted-forms/$pm/$formId/pdf'
+    | '/submitted-forms/$pm/$formId'
   id:
     | '__root__'
     | '/'
     | '/forms-overview'
-    | '/submitted-forms'
     | '/form-templates/new'
+    | '/all-jobs/'
     | '/form-templates/'
+    | '/submitted-forms/'
     | '/form-templates/$formId/edit'
     | '/form-templates/$formId/new-version'
     | '/form-templates/$formId/pdf'
+    | '/all-jobs/$pm/'
     | '/form-templates/$formId/'
+    | '/all-jobs/$pm/fill/$formId'
+    | '/submitted-forms/$pm/$formId/pdf'
+    | '/submitted-forms/$pm/$formId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FormsOverviewRoute: typeof FormsOverviewRoute
-  SubmittedFormsRoute: typeof SubmittedFormsRoute
   FormTemplatesNewRoute: typeof FormTemplatesNewRoute
+  AllJobsIndexRoute: typeof AllJobsIndexRoute
   FormTemplatesIndexRoute: typeof FormTemplatesIndexRoute
+  SubmittedFormsIndexRoute: typeof SubmittedFormsIndexRoute
   FormTemplatesFormIdEditRoute: typeof FormTemplatesFormIdEditRoute
   FormTemplatesFormIdNewVersionRoute: typeof FormTemplatesFormIdNewVersionRoute
   FormTemplatesFormIdPdfRoute: typeof FormTemplatesFormIdPdfRoute
+  AllJobsPmIndexRoute: typeof AllJobsPmIndexRoute
   FormTemplatesFormIdIndexRoute: typeof FormTemplatesFormIdIndexRoute
+  AllJobsPmFillFormIdRoute: typeof AllJobsPmFillFormIdRoute
+  SubmittedFormsPmFormIdPdfRoute: typeof SubmittedFormsPmFormIdPdfRoute
+  SubmittedFormsPmFormIdIndexRoute: typeof SubmittedFormsPmFormIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,11 +232,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormsOverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/submitted-forms': {
-      id: '/submitted-forms'
-      path: '/submitted-forms'
-      fullPath: '/submitted-forms'
-      preLoaderRoute: typeof SubmittedFormsRouteImport
+    '/all-jobs/': {
+      id: '/all-jobs/'
+      path: '/all-jobs'
+      fullPath: '/all-jobs/'
+      preLoaderRoute: typeof AllJobsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/form-templates/': {
@@ -184,6 +251,20 @@ declare module '@tanstack/react-router' {
       path: '/form-templates/new'
       fullPath: '/form-templates/new'
       preLoaderRoute: typeof FormTemplatesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submitted-forms/': {
+      id: '/submitted-forms/'
+      path: '/submitted-forms'
+      fullPath: '/submitted-forms/'
+      preLoaderRoute: typeof SubmittedFormsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/all-jobs/$pm/': {
+      id: '/all-jobs/$pm/'
+      path: '/all-jobs/$pm'
+      fullPath: '/all-jobs/$pm/'
+      preLoaderRoute: typeof AllJobsPmIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/form-templates/$formId/': {
@@ -214,19 +295,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormTemplatesFormIdPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/all-jobs/$pm/fill/$formId': {
+      id: '/all-jobs/$pm/fill/$formId'
+      path: '/all-jobs/$pm/fill/$formId'
+      fullPath: '/all-jobs/$pm/fill/$formId'
+      preLoaderRoute: typeof AllJobsPmFillFormIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submitted-forms/$pm/$formId/': {
+      id: '/submitted-forms/$pm/$formId/'
+      path: '/submitted-forms/$pm/$formId'
+      fullPath: '/submitted-forms/$pm/$formId/'
+      preLoaderRoute: typeof SubmittedFormsPmFormIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submitted-forms/$pm/$formId/pdf': {
+      id: '/submitted-forms/$pm/$formId/pdf'
+      path: '/submitted-forms/$pm/$formId/pdf'
+      fullPath: '/submitted-forms/$pm/$formId/pdf'
+      preLoaderRoute: typeof SubmittedFormsPmFormIdPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FormsOverviewRoute: FormsOverviewRoute,
-  SubmittedFormsRoute: SubmittedFormsRoute,
   FormTemplatesNewRoute: FormTemplatesNewRoute,
+  AllJobsIndexRoute: AllJobsIndexRoute,
   FormTemplatesIndexRoute: FormTemplatesIndexRoute,
+  SubmittedFormsIndexRoute: SubmittedFormsIndexRoute,
   FormTemplatesFormIdEditRoute: FormTemplatesFormIdEditRoute,
   FormTemplatesFormIdNewVersionRoute: FormTemplatesFormIdNewVersionRoute,
   FormTemplatesFormIdPdfRoute: FormTemplatesFormIdPdfRoute,
+  AllJobsPmIndexRoute: AllJobsPmIndexRoute,
   FormTemplatesFormIdIndexRoute: FormTemplatesFormIdIndexRoute,
+  AllJobsPmFillFormIdRoute: AllJobsPmFillFormIdRoute,
+  SubmittedFormsPmFormIdPdfRoute: SubmittedFormsPmFormIdPdfRoute,
+  SubmittedFormsPmFormIdIndexRoute: SubmittedFormsPmFormIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

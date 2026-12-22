@@ -90,6 +90,8 @@ export interface ConfirmDialogProps {
   hideActions?: boolean;
   loading?: boolean;
   onConfirm?: () => void | Promise<void>;
+  /** Only when the second button does more than close the popup. */
+  onCancel?: () => void;
   children?: React.ReactNode;
 }
 
@@ -106,6 +108,7 @@ export function ConfirmDialog({
   hideActions = false,
   loading = false,
   onConfirm,
+  onCancel,
   children,
 }: ConfirmDialogProps) {
   const t = TONES[tone];
@@ -138,7 +141,10 @@ export function ConfirmDialog({
           {!hideActions && (
             <div className="mt-6 flex items-center justify-center gap-3">
               {!hideCancel && (
-                <Button variant="secondary" onClick={() => onOpenChange(false)}>
+                <Button
+                  variant="secondary"
+                  onClick={() => (onCancel ? onCancel() : onOpenChange(false))}
+                >
                   {cancelLabel}
                 </Button>
               )}

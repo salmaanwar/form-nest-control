@@ -173,82 +173,91 @@ function findPlaceholder(children: React.ReactNode): string {
 const SelectTrigger = React.forwardRef<
   HTMLInputElement,
   React.ComponentProps<"div"> & { children?: React.ReactNode }
->(({ className, children, ...props }, ref) => {
-  const ctx = useSelect();
-  const placeholder = React.useMemo(() => findPlaceholder(children), [children]);
-  const inputRef = React.useRef<HTMLInputElement | null>(null);
+>(
+  (
+    { className, children, id, "aria-label": label, "aria-describedby": describedBy, ...props },
+    ref,
+  ) => {
+    const ctx = useSelect();
+    const placeholder = React.useMemo(() => findPlaceholder(children), [children]);
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
 
-  const setInputRef = React.useCallback(
-    (node: HTMLInputElement | null) => {
-      inputRef.current = node;
-      if (typeof ref === "function") ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
-    },
-    [ref],
-  );
+    const setInputRef = React.useCallback(
+      (node: HTMLInputElement | null) => {
+        inputRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+      },
+      [ref],
+    );
 
-  const text = ctx.open && ctx.searchable ? ctx.query : ctx.label;
+    const text = ctx.open && ctx.searchable ? ctx.query : ctx.label;
 
-  return (
-    <div
-      ref={ctx.anchorRef}
-      data-ui="control"
-      data-state={ctx.open ? "open" : "closed"}
-      className={cn(
-        "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent px-3 text-sm shadow-sm ring-offset-background focus-within:ring-1 focus-within:ring-ring",
-        ctx.disabled && "pointer-events-none opacity-50",
-        className,
-      )}
-      {...props}
-    >
-      <input
-        ref={setInputRef}
-        role="combobox"
-        aria-expanded={ctx.open}
-        autoComplete="off"
-        disabled={ctx.disabled}
-        readOnly={!ctx.searchable}
-        value={text}
-        placeholder={placeholder || undefined}
-        onChange={(e) => {
-          if (!ctx.searchable) return;
-          ctx.setQuery(e.target.value);
-          ctx.setActiveValue(null);
-          if (!ctx.open) ctx.setOpen(true);
-        }}
-        onMouseDown={() => {
-          if (!ctx.open) ctx.setOpen(true);
-        }}
-        onKeyDown={(e) => {
-          const list = ctx.matchedValues.current;
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            if (!ctx.open) return ctx.setOpen(true);
-            if (!list.length) return;
-            const i = ctx.activeValue ? list.indexOf(ctx.activeValue) : -1;
-            const next =
-              e.key === "ArrowDown"
-                ? list[(i + 1) % list.length]
-                : list[(i - 1 + list.length) % list.length];
-            if (next !== undefined) ctx.setActiveValue(next);
-          } else if (e.key === "Enter") {
-            if (ctx.open) {
+    return (
+      <div
+        ref={ctx.anchorRef}
+        data-ui="control"
+        data-state={ctx.open ? "open" : "closed"}
+        className={cn(
+          "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent px-3 text-sm shadow-sm ring-offset-background focus-within:ring-1 focus-within:ring-ring",
+          ctx.disabled && "pointer-events-none opacity-50",
+          className,
+        )}
+        {...props}
+      >
+        <input
+          ref={setInputRef}
+          role="combobox"
+          id={id}
+          aria-label={label}
+          aria-describedby={describedBy}
+          aria-invalid={props["aria-invalid"]}
+          aria-expanded={ctx.open}
+          autoComplete="off"
+          disabled={ctx.disabled}
+          readOnly={!ctx.searchable}
+          value={text}
+          placeholder={placeholder || undefined}
+          onChange={(e) => {
+            if (!ctx.searchable) return;
+            ctx.setQuery(e.target.value);
+            ctx.setActiveValue(null);
+            if (!ctx.open) ctx.setOpen(true);
+          }}
+          onMouseDown={() => {
+            if (!ctx.open) ctx.setOpen(true);
+          }}
+          onKeyDown={(e) => {
+            const list = ctx.matchedValues.current;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
               e.preventDefault();
-              const target = ctx.activeValue ?? list[0];
-              if (target !== undefined) ctx.select(target, target);
-            } else {
-              ctx.setOpen(true);
+              if (!ctx.open) return ctx.setOpen(true);
+              if (!list.length) return;
+              const i = ctx.activeValue ? list.indexOf(ctx.activeValue) : -1;
+              const next =
+                e.key === "ArrowDown"
+                  ? list[(i + 1) % list.length]
+                  : list[(i - 1 + list.length) % list.length];
+              if (next !== undefined) ctx.setActiveValue(next);
+            } else if (e.key === "Enter") {
+              if (ctx.open) {
+                e.preventDefault();
+                const target = ctx.activeValue ?? list[0];
+                if (target !== undefined) ctx.select(target, target);
+              } else {
+                ctx.setOpen(true);
+              }
+            } else if (e.key === "Escape") {
+              ctx.setOpen(false);
             }
-          } else if (e.key === "Escape") {
-            ctx.setOpen(false);
-          }
-        }}
-        className="w-full cursor-pointer bg-transparent pr-6 outline-none placeholder:text-muted-foreground"
-      />
-      <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 opacity-50" />
-    </div>
-  );
-});
+          }}
+          className="w-full cursor-pointer bg-transparent pr-6 outline-none placeholder:text-muted-foreground"
+        />
+        <ChevronDown className="pointer-events-none absolute right-3 h-4 w-4 opacity-50" />
+      </div>
+    );
+  },
+);
 SelectTrigger.displayName = "SelectTrigger";
 
 const SelectContent = React.forwardRef<

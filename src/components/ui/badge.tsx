@@ -19,6 +19,7 @@ const badgeVariants = cva(
         danger: "border-badge-danger-border bg-badge-danger text-badge-danger-fg",
         info: "border-badge-info-border bg-badge-info text-badge-info-fg",
         pending: "border-badge-pending-border bg-badge-pending text-badge-pending-fg",
+        active: "border-primary bg-primary/20 text-primary",
         neutral: "border-badge-neutral-border bg-badge-neutral text-badge-neutral-fg",
       },
     },
