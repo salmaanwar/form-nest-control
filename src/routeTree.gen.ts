@@ -10,33 +10,68 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FormTemplatesRouteImport } from './routes/form-templates'
+import { Route as FormsOverviewRouteImport } from './routes/forms-overview'
+import { Route as SubmittedFormsRouteImport } from './routes/submitted-forms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FormTemplatesRoute = FormTemplatesRouteImport.update({
+  id: '/form-templates',
+  path: '/form-templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormsOverviewRoute = FormsOverviewRouteImport.update({
+  id: '/forms-overview',
+  path: '/forms-overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmittedFormsRoute = SubmittedFormsRouteImport.update({
+  id: '/submitted-forms',
+  path: '/submitted-forms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/form-templates': typeof FormTemplatesRoute
+  '/forms-overview': typeof FormsOverviewRoute
+  '/submitted-forms': typeof SubmittedFormsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/form-templates': typeof FormTemplatesRoute
+  '/forms-overview': typeof FormsOverviewRoute
+  '/submitted-forms': typeof SubmittedFormsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/form-templates': typeof FormTemplatesRoute
+  '/forms-overview': typeof FormsOverviewRoute
+  '/submitted-forms': typeof SubmittedFormsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/form-templates' | '/forms-overview' | '/submitted-forms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/form-templates' | '/forms-overview' | '/submitted-forms'
+  id:
+    | '__root__'
+    | '/'
+    | '/form-templates'
+    | '/forms-overview'
+    | '/submitted-forms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FormTemplatesRoute: typeof FormTemplatesRoute
+  FormsOverviewRoute: typeof FormsOverviewRoute
+  SubmittedFormsRoute: typeof SubmittedFormsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +83,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/form-templates': {
+      id: '/form-templates'
+      path: '/form-templates'
+      fullPath: '/form-templates'
+      preLoaderRoute: typeof FormTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forms-overview': {
+      id: '/forms-overview'
+      path: '/forms-overview'
+      fullPath: '/forms-overview'
+      preLoaderRoute: typeof FormsOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submitted-forms': {
+      id: '/submitted-forms'
+      path: '/submitted-forms'
+      fullPath: '/submitted-forms'
+      preLoaderRoute: typeof SubmittedFormsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FormTemplatesRoute: FormTemplatesRoute,
+  FormsOverviewRoute: FormsOverviewRoute,
+  SubmittedFormsRoute: SubmittedFormsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
