@@ -86,6 +86,8 @@ export interface ConfirmDialogProps {
   confirmLabel?: string;
   /** Hide the secondary/cancel action (single-action acknowledgement popups). */
   hideCancel?: boolean;
+  /** No buttons at all: a message the user closes with the X. */
+  hideActions?: boolean;
   loading?: boolean;
   onConfirm?: () => void | Promise<void>;
   children?: React.ReactNode;
@@ -101,6 +103,7 @@ export function ConfirmDialog({
   cancelLabel = "Cancel",
   confirmLabel = "Confirm",
   hideCancel = false,
+  hideActions = false,
   loading = false,
   onConfirm,
   children,
@@ -132,22 +135,24 @@ export function ConfirmDialog({
 
           {children ? <div className="mt-4 text-left">{children}</div> : null}
 
-          <div className="mt-6 flex items-center justify-center gap-3">
-            {!hideCancel && (
-              <Button variant="secondary" onClick={() => onOpenChange(false)}>
-                {cancelLabel}
+          {!hideActions && (
+            <div className="mt-6 flex items-center justify-center gap-3">
+              {!hideCancel && (
+                <Button variant="secondary" onClick={() => onOpenChange(false)}>
+                  {cancelLabel}
+                </Button>
+              )}
+              <Button
+                variant={t.confirmVariant}
+                disabled={loading}
+                onClick={async () => {
+                  await onConfirm?.();
+                }}
+              >
+                {confirmLabel}
               </Button>
-            )}
-            <Button
-              variant={t.confirmVariant}
-              disabled={loading}
-              onClick={async () => {
-                await onConfirm?.();
-              }}
-            >
-              {confirmLabel}
-            </Button>
-          </div>
+            </div>
+          )}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

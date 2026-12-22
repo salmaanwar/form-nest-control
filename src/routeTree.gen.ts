@@ -10,18 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as FormTemplatesRouteImport } from './routes/form-templates'
 import { Route as FormsOverviewRouteImport } from './routes/forms-overview'
 import { Route as SubmittedFormsRouteImport } from './routes/submitted-forms'
+import { Route as FormTemplatesIndexRouteImport } from './routes/form-templates.index'
+import { Route as FormTemplatesNewRouteImport } from './routes/form-templates.new'
+import { Route as FormTemplatesFormIdIndexRouteImport } from './routes/form-templates.$formId.index'
+import { Route as FormTemplatesFormIdEditRouteImport } from './routes/form-templates.$formId.edit'
+import { Route as FormTemplatesFormIdNewVersionRouteImport } from './routes/form-templates.$formId.new-version'
+import { Route as FormTemplatesFormIdPdfRouteImport } from './routes/form-templates.$formId.pdf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FormTemplatesRoute = FormTemplatesRouteImport.update({
-  id: '/form-templates',
-  path: '/form-templates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FormsOverviewRoute = FormsOverviewRouteImport.update({
@@ -34,44 +34,119 @@ const SubmittedFormsRoute = SubmittedFormsRouteImport.update({
   path: '/submitted-forms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FormTemplatesIndexRoute = FormTemplatesIndexRouteImport.update({
+  id: '/form-templates/',
+  path: '/form-templates/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormTemplatesNewRoute = FormTemplatesNewRouteImport.update({
+  id: '/form-templates/new',
+  path: '/form-templates/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormTemplatesFormIdIndexRoute =
+  FormTemplatesFormIdIndexRouteImport.update({
+    id: '/form-templates/$formId/',
+    path: '/form-templates/$formId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FormTemplatesFormIdEditRoute = FormTemplatesFormIdEditRouteImport.update({
+  id: '/form-templates/$formId/edit',
+  path: '/form-templates/$formId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormTemplatesFormIdNewVersionRoute =
+  FormTemplatesFormIdNewVersionRouteImport.update({
+    id: '/form-templates/$formId/new-version',
+    path: '/form-templates/$formId/new-version',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FormTemplatesFormIdPdfRoute = FormTemplatesFormIdPdfRouteImport.update({
+  id: '/form-templates/$formId/pdf',
+  path: '/form-templates/$formId/pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/form-templates': typeof FormTemplatesRoute
   '/forms-overview': typeof FormsOverviewRoute
   '/submitted-forms': typeof SubmittedFormsRoute
+  '/form-templates/new': typeof FormTemplatesNewRoute
+  '/form-templates/': typeof FormTemplatesIndexRoute
+  '/form-templates/$formId/edit': typeof FormTemplatesFormIdEditRoute
+  '/form-templates/$formId/new-version': typeof FormTemplatesFormIdNewVersionRoute
+  '/form-templates/$formId/pdf': typeof FormTemplatesFormIdPdfRoute
+  '/form-templates/$formId/': typeof FormTemplatesFormIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/form-templates': typeof FormTemplatesRoute
   '/forms-overview': typeof FormsOverviewRoute
   '/submitted-forms': typeof SubmittedFormsRoute
+  '/form-templates/new': typeof FormTemplatesNewRoute
+  '/form-templates': typeof FormTemplatesIndexRoute
+  '/form-templates/$formId/edit': typeof FormTemplatesFormIdEditRoute
+  '/form-templates/$formId/new-version': typeof FormTemplatesFormIdNewVersionRoute
+  '/form-templates/$formId/pdf': typeof FormTemplatesFormIdPdfRoute
+  '/form-templates/$formId': typeof FormTemplatesFormIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/form-templates': typeof FormTemplatesRoute
   '/forms-overview': typeof FormsOverviewRoute
   '/submitted-forms': typeof SubmittedFormsRoute
+  '/form-templates/new': typeof FormTemplatesNewRoute
+  '/form-templates/': typeof FormTemplatesIndexRoute
+  '/form-templates/$formId/edit': typeof FormTemplatesFormIdEditRoute
+  '/form-templates/$formId/new-version': typeof FormTemplatesFormIdNewVersionRoute
+  '/form-templates/$formId/pdf': typeof FormTemplatesFormIdPdfRoute
+  '/form-templates/$formId/': typeof FormTemplatesFormIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/form-templates' | '/forms-overview' | '/submitted-forms'
+  fullPaths:
+    | '/'
+    | '/forms-overview'
+    | '/submitted-forms'
+    | '/form-templates/new'
+    | '/form-templates/'
+    | '/form-templates/$formId/edit'
+    | '/form-templates/$formId/new-version'
+    | '/form-templates/$formId/pdf'
+    | '/form-templates/$formId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/form-templates' | '/forms-overview' | '/submitted-forms'
+  to:
+    | '/'
+    | '/forms-overview'
+    | '/submitted-forms'
+    | '/form-templates/new'
+    | '/form-templates'
+    | '/form-templates/$formId/edit'
+    | '/form-templates/$formId/new-version'
+    | '/form-templates/$formId/pdf'
+    | '/form-templates/$formId'
   id:
     | '__root__'
     | '/'
-    | '/form-templates'
     | '/forms-overview'
     | '/submitted-forms'
+    | '/form-templates/new'
+    | '/form-templates/'
+    | '/form-templates/$formId/edit'
+    | '/form-templates/$formId/new-version'
+    | '/form-templates/$formId/pdf'
+    | '/form-templates/$formId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  FormTemplatesRoute: typeof FormTemplatesRoute
   FormsOverviewRoute: typeof FormsOverviewRoute
   SubmittedFormsRoute: typeof SubmittedFormsRoute
+  FormTemplatesNewRoute: typeof FormTemplatesNewRoute
+  FormTemplatesIndexRoute: typeof FormTemplatesIndexRoute
+  FormTemplatesFormIdEditRoute: typeof FormTemplatesFormIdEditRoute
+  FormTemplatesFormIdNewVersionRoute: typeof FormTemplatesFormIdNewVersionRoute
+  FormTemplatesFormIdPdfRoute: typeof FormTemplatesFormIdPdfRoute
+  FormTemplatesFormIdIndexRoute: typeof FormTemplatesFormIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -81,13 +156,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/form-templates': {
-      id: '/form-templates'
-      path: '/form-templates'
-      fullPath: '/form-templates'
-      preLoaderRoute: typeof FormTemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forms-overview': {
@@ -104,14 +172,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubmittedFormsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/form-templates/': {
+      id: '/form-templates/'
+      path: '/form-templates'
+      fullPath: '/form-templates/'
+      preLoaderRoute: typeof FormTemplatesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-templates/new': {
+      id: '/form-templates/new'
+      path: '/form-templates/new'
+      fullPath: '/form-templates/new'
+      preLoaderRoute: typeof FormTemplatesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-templates/$formId/': {
+      id: '/form-templates/$formId/'
+      path: '/form-templates/$formId'
+      fullPath: '/form-templates/$formId/'
+      preLoaderRoute: typeof FormTemplatesFormIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-templates/$formId/edit': {
+      id: '/form-templates/$formId/edit'
+      path: '/form-templates/$formId/edit'
+      fullPath: '/form-templates/$formId/edit'
+      preLoaderRoute: typeof FormTemplatesFormIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-templates/$formId/new-version': {
+      id: '/form-templates/$formId/new-version'
+      path: '/form-templates/$formId/new-version'
+      fullPath: '/form-templates/$formId/new-version'
+      preLoaderRoute: typeof FormTemplatesFormIdNewVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-templates/$formId/pdf': {
+      id: '/form-templates/$formId/pdf'
+      path: '/form-templates/$formId/pdf'
+      fullPath: '/form-templates/$formId/pdf'
+      preLoaderRoute: typeof FormTemplatesFormIdPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  FormTemplatesRoute: FormTemplatesRoute,
   FormsOverviewRoute: FormsOverviewRoute,
   SubmittedFormsRoute: SubmittedFormsRoute,
+  FormTemplatesNewRoute: FormTemplatesNewRoute,
+  FormTemplatesIndexRoute: FormTemplatesIndexRoute,
+  FormTemplatesFormIdEditRoute: FormTemplatesFormIdEditRoute,
+  FormTemplatesFormIdNewVersionRoute: FormTemplatesFormIdNewVersionRoute,
+  FormTemplatesFormIdPdfRoute: FormTemplatesFormIdPdfRoute,
+  FormTemplatesFormIdIndexRoute: FormTemplatesFormIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

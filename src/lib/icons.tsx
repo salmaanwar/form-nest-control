@@ -61,7 +61,6 @@ import {
   Setting4 as SaxSetting4,
   ShieldCross as SaxShieldCross,
   Sms as SaxSms,
-  Sort as SaxSort,
   Star1 as SaxStar1,
   Sun as SaxSun,
   TextalignJustifycenter as SaxTextalignJustifycenter,
@@ -135,6 +134,23 @@ export const Flag = solar("flag");
 export const MenuIcon = solar("hamburger-menu");
 export const SunIcon = solar("sun-2");
 export const MoonIcon = solar("moon");
+export const CopyIcon = solar("copy");
+export const HashIcon = solar("hashtag");
+export const RulerIcon = solar("ruler");
+export const TextFieldIcon = solar("text-field");
+export const LongTextIcon = solar("align-left");
+export const HistoryIcon = solar("history");
+export const ExportIcon = solar("import");
+export const YesNoIcon = solar("check-circle");
+export const MenuDots = solar("menu-dots");
+export const HelpCircle = solar("question-circle");
+export const ChecklistIcon = solar("checklist-minimalistic");
+export const DateFieldIcon = solar("calendar");
+export const TimeFieldIcon = solar("clock-circle");
+export const FileFieldIcon = solar("paperclip");
+export const MultiSelectIcon = solar("check-square");
+export const UploadIcon = solar("upload");
+export const SystemIcon = solar("case-minimalistic");
 export const CalendarDays = sax(SaxCalendar, "Calendar");
 export const CalendarIcon = CalendarDays;
 export const Calendar = CalendarDays;
@@ -180,7 +196,19 @@ export const Folder = sax(SaxFolder, "Folder");
 export const FolderFavorite = sax(SaxFolderFavorite, "FolderFavorite");
 export const GanttChartSquare = sax(SaxChartSquare, "ChartSquare");
 export const GitBranch = sax(SaxHierarchy, "Hierarchy");
-export const GripVertical = sax(SaxSort, "Sort");
+/** Six dots: the handle of a card that can be dragged. */
+export const GripVertical = ({
+  size = 20,
+  strokeWidth: _sw,
+  isActive: _isActive,
+  ...rest
+}: IconProps) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden {...rest}>
+    {[6, 12, 18].flatMap((y) =>
+      [9, 15].map((x) => <circle key={x + "-" + y} cx={x} cy={y} r="1.6" />),
+    )}
+  </svg>
+);
 export const Handshake = sax(SaxPeople, "People");
 export const Inbox = sax(SaxDirectInbox, "DirectInbox");
 export const LayoutDashboard = sax(SaxElement4, "Element4");
